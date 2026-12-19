@@ -168,8 +168,7 @@ h1{font-size:clamp(54px,14.4vw,84px);margin:15px 0 18px}.eyebrow{font-size:11px}
 .activity :is(td,th){padding:0 18px 0 0}
 .activity td:last-child{padding:0}
 .activity td a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.activity time,.activity code{font:13px var(--mono)}
-.activity code{color:var(--accent);margin-right:13px}
+.activity time{font:13px var(--mono)}
 .activity td:nth-child(2){font-weight:550;letter-spacing:-.015em}
 @media(min-width:801px) and (max-height:870px){
  #home{padding-block:24px}
@@ -188,6 +187,6 @@ h1{font-size:clamp(54px,14.4vw,84px);margin:15px 0 18px}.eyebrow{font-size:11px}
  .activity tr{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
  .activity td{border:0;height:auto;padding:0;font-size:13px}
  .activity td:last-child{grid-column:1/-1}
- .activity time,.activity code{font-size:12px}
+ .activity time{font-size:12px}
  .activity td:last-child a{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
 }

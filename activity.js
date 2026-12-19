@@ -43,11 +43,6 @@
       tr.insertCell().append(time);
       tr.insertCell().append(link(base,item.repo));
       const action = link(item.sha ? base+'/commit/'+item.sha : base,item.message);
-      if (item.sha) {
-        const code = document.createElement('code');
-        code.textContent = item.sha.slice(0,7);
-        action.prepend(code);
-      }
       tr.insertCell().append(action);
     }
   }
