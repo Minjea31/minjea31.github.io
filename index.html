@@ -6,7 +6,7 @@
 <title>Minjae Kim — Model Compression & Robotics</title>
 <meta name="description" content="김민재의 연구와 프로젝트. 구조적 프루닝, 저비트 양자화, 자율주행과 로봇 비전을 다룹니다.">
 <link rel="icon" href="/assets/mark.svg">
-<link rel="stylesheet" href="/style.css?v=trail1">
+<link rel="stylesheet" href="/style.css?v=activity1">
 <script defer src="/main.js?v=6bede68"></script>
 <script>
 function clearSectionHash() {
@@ -18,6 +18,8 @@ clearSectionHash();
 addEventListener('hashchange', clearSectionHash);
 </script>
 <script defer src="/wave.js?v=3"></script>
+<script defer src="/activity-data.js"></script>
+<script defer src="/activity.js"></script>
 </head>
 <body id="top" class="page-home">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,6 +57,22 @@ addEventListener('hashchange', clearSectionHash);
 </div>
 </div>
 </section>
+<aside class="wrap activity" aria-labelledby="activity-title">
+  <div class="activity-bar">
+    <h2 id="activity-title">GitHub Activity</h2>
+    <span id="activity-state" role="status">불러오는 중…</span>
+    <div class="pager">
+      <button id="newer" aria-label="더 최근 활동" disabled>←</button>
+      <span id="page-count" aria-live="polite">–</span>
+      <button id="older" aria-label="이전 활동" disabled>→</button>
+    </div>
+  </div>
+  <table aria-labelledby="activity-title">
+    <thead><tr><th scope="col">날짜 <span>(KST)</span></th><th scope="col">저장소</th><th scope="col">커밋</th></tr></thead>
+    <tbody id="activity-rows"></tbody>
+  </table>
+  <a id="activity-fallback" href="https://github.com/Minjea31?tab=repositories" hidden>GitHub에서 저장소 보기 ↗</a>
+</aside>
 </main>
 <script src="/network.js?v=pulse1"></script>
 
