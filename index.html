@@ -6,7 +6,7 @@
 <title>Minjae Kim — Model Compression & Robotics</title>
 <meta name="description" content="김민재의 연구와 프로젝트. 구조적 프루닝, 저비트 양자화, 자율주행과 로봇 비전을 다룹니다.">
 <link rel="icon" href="/assets/mark.svg">
-<link rel="stylesheet" href="/style.css?v=6bede68">
+<link rel="stylesheet" href="/style.css?v=research3">
 <script defer src="/main.js?v=6bede68"></script>
 <script>
 function redirectLegacyLink(){
@@ -16,7 +16,7 @@ if (['projects','research','publications','about'].includes(legacy)) location.re
 redirectLegacyLink();
 addEventListener('hashchange', redirectLegacyLink);
 </script>
-<script defer src="/wave.js"></script>
+<script defer src="/wave.js?v=3"></script>
 </head>
 <body id="top" class="page-home">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,7 +43,7 @@ addEventListener('hashchange', redirectLegacyLink);
 </div>
 <div class="lab">
 <div class="stage">
-<canvas aria-label="커서를 움직이면 점으로 이루어진 신경망 가중치 표면이 변합니다. 아래 슬라이더로 가지치기 비율과 양자화 비트 수를 조절할 수 있습니다."></canvas>
+<canvas aria-label="합성 가중치 분포와 양자화 단계의 시각화입니다. 아래 슬라이더로 가지치기 비율과 양자화 비트 수를 조절할 수 있습니다."></canvas>
 <span class="cross tl">+</span><span class="cross tr">+</span><span class="cross bl">+</span><span class="cross br">+</span>
 </div>
 <div class="controls">
@@ -54,5 +54,7 @@ addEventListener('hashchange', redirectLegacyLink);
 </div>
 </section>
 </main>
+<canvas id="network" aria-hidden="true"></canvas>
+<script src="/network.js"></script>
 
 </body></html>
