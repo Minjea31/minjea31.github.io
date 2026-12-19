@@ -16,13 +16,7 @@ function menu(open){
 $('#menu').onclick=()=>menu(!$('nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-function active(){
- let id='home';
- document.querySelectorAll('main section').forEach(s=>{if(s.getBoundingClientRect().top<=150)id=s.id});
- if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id='about';
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));
-}
-window.addEventListener('scroll',active,{passive:true});active();
+if ($("#cards")) {
 const featured=[
  ['Replicate-PTQ','yolo26_quantization.png','Replicate-PTQ','QUANTIZATION','적은 보정 데이터로 Qwen과 Mistral을 3·4비트로 양자화하고 GPTQ와 비교했습니다.'],
  ['ceiling-rail-firefighting','robot.jpg','Ceiling-Rail Firefighting','REINFORCEMENT LEARNING'],
@@ -43,12 +37,13 @@ function render(){
  });
  $('#categories').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===category));
  $('#cards').classList.toggle('archive',archive);
- $('#cards').innerHTML=items.map(p=>`<a class="card" href="https://github.com/Minjea31/${p.repo}" target="_blank" rel="noopener">${p.img?'<figure><img src="assets/img/'+p.img+'" alt="'+(p.img==='robot.jpg'?'MuJoCo 시뮬레이션':'프로젝트 개념 일러스트')+'"></figure>':''}<small>${p.category.toUpperCase()}</small><h3>${p.title} <svg><use href="#up"/></svg></h3><p>${p.description}</p></a>`).join('')||'<p>검색 결과가 없습니다.</p>';
+ $('#cards').innerHTML=items.map(p=>`<a class="card" href="https://github.com/Minjea31/${p.repo}" target="_blank" rel="noopener">${p.img?'<figure><img src="/assets/img/'+p.img+'" alt="'+(p.img==='robot.jpg'?'MuJoCo 시뮬레이션':'프로젝트 개념 일러스트')+'"></figure>':''}<small>${p.category.toUpperCase()}</small><h3>${p.title} <svg><use href="#up"/></svg></h3><p>${p.description}</p></a>`).join('')||'<p>검색 결과가 없습니다.</p>';
 }
 $('#view').onclick=()=>{
  archive=!archive;$('#filters').hidden=!archive;
  $('#projects h2').textContent=archive?'All Projects':'Selected Projects';
  $('#view').innerHTML=archive?'← Selected projects':'View all projects <svg><use href="#up"/></svg>';
- $('#projects').scrollIntoView();render();
+ render();window.scrollTo(0,0);
 };
 $('#search').oninput=render;render();
+}

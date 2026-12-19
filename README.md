@@ -8,7 +8,7 @@
 
 빌드 단계 없이 루트에서 `python3 -m http.server 8000 --bind 127.0.0.1`을 실행하고 브라우저로 http://127.0.0.1:8000 을 엽니다.
 
-- `index.html`에는 소개, 논문, 활동 이력이 있습니다.
+- `index.html`은 홈 화면이며, research, projects, publications, about 폴더에 각 페이지가 있습니다.
 - `wave.js`는 Canvas 시각화를, `main.js`는 탐색과 프로젝트 검색을 처리합니다.
 - `projects.js`에는 홈페이지 개설 시점의 공개 저장소 목록이 있습니다.
 - `assets/img`에는 소화 로봇 시뮬레이션과 프로젝트 개념 일러스트가 있습니다.
