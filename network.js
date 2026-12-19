@@ -1,81 +1,114 @@
-// Keep the network local to the pointer and out of the foreground artwork.
+// A finite mesh stores the strongest pass over each node for this page visit.
 (() => {
   const canvas = document.querySelector('#network');
   const ctx = canvas.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const obstacles = [...document.querySelectorAll('header, .intro, .lab')];
-  const w = 420, h = 320;
-  let x, y, frame, lastMove, boxes;
-
-  function clear() {
-    canvas.classList.remove('present');
-    cancelAnimationFrame(frame);
-    frame = 0;
-    ctx.clearRect(0, 0, w, h);
-  }
-  function resize() {
-    clear();
-    const dpr = Math.min(devicePixelRatio, 2);
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    boxes = obstacles.map(el => el.getBoundingClientRect());
-  }
-
-  // A repeatable jittered lattice holds the graph in place as the cursor moves.
+  const main = document.querySelector('main');
+  const header = document.querySelector('header');
   const noise = n => Math.sin(n * 78.233) * .5;
-  function draw(now) {
+  let width, height, frame, previous;
+  let nodes = [], edges = [];
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  function resize() {
+    const w = main.clientWidth, h = main.clientHeight;
+    const ratio = Math.min(devicePixelRatio, 2);
+    if (w === width && h === height && canvas.width === Math.round(w * ratio)) return;
+    const old = nodes, oldWidth = width, oldHeight = height;
+    previous = null;
+    width = w;
+    height = h;
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    nodes = [];
+    edges = [];
+    const grid = new Map();
+    for (let col = -1; col <= Math.ceil(w/43); col++) {
+      for (let row = -1; row <= Math.ceil(h/39); row++) {
+        const id = col * 59 + row;
+        const node = {
+          x: col*43 + 31*noise(id), y: row*39 + 26*noise(id+38),
+          hot: noise(id+2) > .37, weight: 0
+        };
+        for (let i = col-2; i <= col; i++) {
+          for (let j = row-2; j <= row+2; j++) {
+            const other = grid.get(i+','+j);
+            if (!other) continue;
+            const d = Math.hypot(node.x-other.x, node.y-other.y);
+            if (d < 76) edges.push({a: node, b: other, strength: 1-d/85});
+          }
+        }
+        grid.set(col+','+row, node);
+        nodes.push(node);
+      }
+    }
+    for (const n of old) {
+      if (!n.weight) continue;
+      const col = Math.round(n.x*w/oldWidth/43), row = Math.round(n.y*h/oldHeight/39);
+      const next = grid.get(col+','+row);
+      if (next) next.weight = Math.max(n.weight, next.weight);
+    }
+    schedule();
+  }
+
+  function draw() {
     frame = 0;
-    const life = Math.min(1, Math.max(0, 1 - (now - lastMove - 650) / 720));
-    if (!life) return clear();
-    const left = Math.round(x - w/2), top = Math.round(y - h/2);
-    canvas.style.transform = 'translate('+left+'px,'+top+'px)';
-    ctx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, width, height);
     const dark = document.documentElement.classList.contains('dark');
     const ink = dark ? '#e9eff6' : '#303945';
     const accent = dark ? '#ff7945' : '#ea5018';
-    const nodes = [{x:w/2, y:h/2, weight:1, hot:true}];
-    for (let i = Math.floor(x/43)-5; i <= Math.floor(x/43)+5; i++) {
-      for (let j = Math.floor(y/39)-4; j <= Math.floor(y/39)+4; j++) {
-        const id = i*59 + j;
-        const dx = i*43 + 31*noise(id) - x;
-        const dy = j*39 + 26*noise(id+38) - y;
-        const d = Math.hypot(dx/202,dy/155);
-        if (d >= 1 || d < .09) continue;
-        const pull = .14 * (1-d);
-        nodes.push({x:w/2+dx*(1-pull),y:h/2+dy*(1-pull),weight:1-d*d,hot:noise(id+2)>.37});
-      }
+    for (const {a,b,strength} of edges) {
+      if (!a.weight || !b.weight) continue;
+      ctx.strokeStyle = a.hot || b.hot ? accent : ink;
+      ctx.globalAlpha = Math.min(a.weight,b.weight)*strength;
+      ctx.beginPath();
+      ctx.moveTo(a.x,a.y);
+      ctx.lineTo(b.x,b.y);
+      ctx.stroke();
     }
-    ctx.lineWidth = 1;
-    nodes.forEach((a,i) => {
-      for (let j=0; j<i; j++) {
-        const b = nodes[j], distance = Math.hypot(b.x-a.x,b.y-a.y);
-        if (distance>76) continue;
-        ctx.strokeStyle = b.hot || a.hot ? accent : ink;
-        ctx.globalAlpha = life * Math.min(a.weight,b.weight) * (1-distance/80) * .85;
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-      }
-    });
-    for (const node of nodes) {
-      ctx.fillStyle = node.hot ? accent : ink;
-      ctx.globalAlpha = life * node.weight * .9;
-      ctx.beginPath();ctx.arc(node.x,node.y,(node.hot?3.3:2.4)*node.weight,0,Math.PI*2);ctx.fill();
+    for (const n of nodes) {
+      if (!n.weight) continue;
+      ctx.globalAlpha = n.weight;
+      ctx.fillStyle = n.hot ? accent : ink;
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,(n.hot ? 2.7 : 2)*Math.sqrt(n.weight),0,Math.PI*2);
+      ctx.fill();
     }
-    for (const b of boxes) ctx.clearRect(b.left-left-6,b.top-top-6,b.width+12,b.height+12);
-    frame = requestAnimationFrame(draw);
   }
-  window.addEventListener('pointermove', e => {
-    if (reduce.matches || e.pointerType==='touch' || e.buttons ||
-        e.target.closest('header,.intro,.lab,button,a,input')) return clear();
-    x=e.clientX; y=e.clientY; lastMove=performance.now();
-    canvas.classList.add('present');
-    if (!frame) frame=requestAnimationFrame(draw);
-  }, {passive:true});
-  new ResizeObserver(resize).observe(document.querySelector('#home'));
+
+  // Distance to the last pointer segment keeps rapid strokes continuous.
+  function trace(e) {
+    const rect = main.getBoundingClientRect();
+    if (e.clientY < Math.max(rect.top, header.getBoundingClientRect().bottom) || e.clientY >= rect.bottom) return endStroke();
+    const end = {x:e.clientX-rect.left, y:e.clientY-rect.top};
+    const start = previous || end;
+    const dx = end.x-start.x, dy = end.y-start.y;
+    const length2 = dx*dx+dy*dy || 1;
+    const radius = Math.min(142,width*.25);
+    let changed = false;
+    for (const n of nodes) {
+      const x = n.x-start.x, y = n.y-start.y;
+      const t = Math.max(0, Math.min(1, (x*dx+y*dy)/length2));
+      const weight = 1-((x-t*dx)**2+(y-t*dy)**2)/(radius*radius);
+      if (weight > n.weight) {
+        n.weight = weight;
+        changed = true;
+      }
+    }
+    previous = end;
+    if (changed) schedule();
+  }
+
+  const endStroke = () => { previous = null; };
+  main.addEventListener('pointermove', trace, {passive:true});
+  main.addEventListener('pointerdown', trace, {passive:true});
+  for (const event of ['pointerleave','pointercancel','pointerup']) main.addEventListener(event, endStroke);
+  window.addEventListener('blur',endStroke);
   window.addEventListener('resize',resize);
-  window.addEventListener('scroll',resize,{passive:true});
-  window.addEventListener('blur',clear);
-  document.documentElement.addEventListener('pointerleave',clear);
-  reduce.addEventListener('change',clear);
+  new ResizeObserver(resize).observe(main);
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   resize();
 })();
