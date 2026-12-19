@@ -264,3 +264,10 @@ test('deduplicates by repo+sha, sorts newest first, and limits to 30 items', () 
   );
   assert.equal(duplicateRows.length, 1);
 });
+
+test('omits profile and Pages activity while keeping similarly named projects', () => {
+  const repos = ['Minjea31', 'MINJEA31.github.io', 'Minjea31-tools'].map(name => makeRepo({name}));
+  const commits = repos.map(repository => makeCommit({repository}));
+  assert.deepEqual(buildActivity(commits, repos).map(row => row.repo),
+    ['Minjea31-tools', 'Minjea31-tools']);
+});

@@ -2,6 +2,7 @@
   'use strict';
 
   var TARGET_OWNER = 'minjea31';
+  var EXCLUDED_REPOS = new Set([TARGET_OWNER, TARGET_OWNER + '.github.io']);
   var REPO_NAME_RE = /^[A-Za-z0-9._-]+$/;
   var SHA_RE = /^[0-9a-fA-F]{40}$/;
   var ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/;
@@ -20,7 +21,8 @@
       typeof name === 'string' &&
       name !== '.' &&
       name !== '..' &&
-      REPO_NAME_RE.test(name)
+      REPO_NAME_RE.test(name) &&
+      !EXCLUDED_REPOS.has(name.toLowerCase())
     );
   }
 

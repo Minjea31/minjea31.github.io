@@ -2,11 +2,11 @@
   const owner = 'Minjea31';
   const root = 'https://api.github.com/';
   const paths = [
-    'search/commits?q=author%3AMinjea31+user%3AMinjea31&sort=committer-date&order=desc&per_page=30',
-    'users/Minjea31/repos?type=owner&sort=created&direction=desc&per_page=30'
+    'search/commits?q=author%3AMinjea31+user%3AMinjea31+-repo%3AMinjea31%2FMinjea31+-repo%3AMinjea31%2Fminjea31.github.io&sort=committer-date&order=desc&per_page=30',
+    'users/Minjea31/repos?type=owner&sort=created&direction=desc&per_page=32'
   ];
   const interval = 10 * 60 * 1000;
-  const key = 'public-activity-v1';
+  const key = 'public-activity-v2';
   const byId = id => document.getElementById(id);
   const date = new Intl.DateTimeFormat('sv-SE', {
     timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'
