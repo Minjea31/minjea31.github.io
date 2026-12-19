@@ -98,3 +98,25 @@ h1{font-size:clamp(54px,14.4vw,84px);margin:15px 0 18px}.eyebrow{font-size:11px}
 }
 @media(max-width:560px){#cards{grid-template-columns:1fr}.tools a .small{display:none}.title button{font-size:11px}#categories button{font-size:12px;padding:8px}.card h3,h3{font-size:19px}.split p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Research uses a paired example alongside the questions it motivates. */
+#research{display:grid;grid-template-columns:44% 1fr;gap:8%;align-items:start}
+#research p{font-size:16px;margin-top:10px;text-wrap:pretty}
+#research .question>p{margin-top:22px;max-width:32em}
+#research figure{margin:32px 0 0;aspect-ratio:auto;background:none;border-radius:0}
+#research img{width:100%;height:auto;border-radius:5px}
+#research figcaption{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:14px}
+#research figcaption span{color:var(--dim);font-size:12px}
+.interests article:last-child{padding-bottom:0}
+@media(max-width:1000px){
+ nav{gap:16px}
+ #publications{grid-template-columns:33% 1fr}
+}
+@media(max-width:800px){
+ nav.open{justify-content:space-evenly;gap:0;font-size:clamp(11px,3.3vw,15px)}
+ #research{display:block}
+ #research .interests{margin-top:32px}
+ #research .question>p{max-width:none}
+ #research p{font-size:15px}
+ #research figure{margin-top:22px}
+}
